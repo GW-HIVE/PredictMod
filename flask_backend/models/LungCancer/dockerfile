@@ -1,22 +1,16 @@
 FROM python:3.14-slim
 
-WORKDIR /app
+# docker build -t new_model_example -f dockerfile .FROM python:3.11-slim-buster AS lung-cancer-model-base
 
-# Prevent Python from writing .pyc files and enable unbuffered logging
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+COPY ./requirements.txt /
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade -r requirements.txt
+RUN pip3 install -r requirements.txt && \    mkdir -p /var/log/gunicorn
 
-# Copy the rest of your application code
-COPY . .
+FROM lung-cancer-model-base
 
-# Expose the port FastAPI runs on inside the container
-EXPOSE 8000
+COPY . /backend
+WORKDIR /backend
+    
+EXPOSE 4243
 
-
-
-# Run the Flask app using Waitress WSGI server
-# Assuming your app instance is named `app` inside `app/app.py` or `app/main.py`
-CMD ["waitress-serve", "--host=0.0.0.0", "--port=8001", "app.main:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:4243", "--access-logfile", "/var/log/gunicorn/dev.log", "wsgi:app"]
