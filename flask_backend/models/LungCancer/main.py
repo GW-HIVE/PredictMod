@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify
 import joblib
 import pandas as pd
 
-from app.backend.LungCancerPrediction import predict
+from LungCancerPrediction import predict
 
 app = Flask(__name__)
 
