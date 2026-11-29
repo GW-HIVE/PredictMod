@@ -1,0 +1,189 @@
+{
+    "object_id": "",
+    "spec_version": "",
+    "etag": "",
+    "provenance_domain": {
+        "name": "LungCancer",
+        "version": "3.11.13",
+        "license": "https://spdx.org/licenses/CC-BY-4.0.html",
+        "created": "2026-11-28T09:31:16",
+        "modified": "2026-12-15T09:31:16",
+        "derived_from": "",
+        "contributors": [
+            {
+                "name": "Diya Kamalabharathy",
+                "affiliation": "George Washington University",
+                "email": "diyakamalabharathy@gmail.com",
+                "contribution": [
+                    "createdBy"
+                ],
+                "orcid": ""
+            },
+            {
+                "name": "Patrick McNeely",
+                "affiliation": "George Washington University",
+                "email": "pmcneely@email.gwu.edu",
+                "contribution": [
+                    "createdBy"
+                ],
+                "orcid": ""
+            },
+            {
+                "name": "Lori Krammer",
+                "affiliation": "George Washington University",
+                "email": "lorikrammer@email.gwu.edu",
+                "contribution": [
+                    "createdBy"
+                ],
+                "orcid": ""
+            }
+        ],
+        "review": []
+    },
+    "usability_domain": [
+        "This model uses gene expression data from single-cell RNA-seq to predict the response of lung cancer patients to chemotherapy and combination therapy. The model is trained on a dataset of 20 patients and validated on a separate dataset of 5 patients. The model uses a support vector machine (SVM) algorithm to classify patients as responders or non-responders to the therapies. The model can be used by clinicians to inform treatment decisions for lung cancer patients."
+    ],
+    "description_domain": {
+        "keywords": [
+            "lung cancer",
+            "single-cell RNA-seq",
+            "gene expression",
+            "chemotherapy",
+            "combination therapy",
+            "support vector machine",
+            "predictive model"
+        ],
+        "pipeline_steps": [
+            {
+                "step_number": 1,
+                "name": "model training",
+                "description": "Train a lung cancer machine learning classifier using gene expression data as input features and mortality outcomes (alive/dead) as target labels. A 70/30 training/testing split is used. Model performance is evaluated using AUC and ROC metrics. The trained classifier, PCA transformation, and selected features are saved in pickle format.",
+                "version": "1.0",
+                "input_list": [
+                    {
+                        "filename": "LungCancerTrain.py",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    },
+                    {
+                        "filename": "GSE74777_series_matrix.csv",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    }
+                ],
+                "output_file": [
+                    {
+                        "filename": "LungCancer_classifier_and_features.pickle",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    }
+                ]
+            },
+            {
+                "step_number": 2,
+                "name": "model inference",
+                "description": "Load the previously trained lung cancer classifier, PCA transformation, and selected features. Process a new gene expression CSV file using the saved model components and generate mortality predictions. Save prediction results in JSON format.",
+                "version": "1.0",
+                "input_list": [
+                    {
+                        "filename": "LungCancerPrediction.py",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    },
+                    {
+                        "filename": "LungCancer_classifier_and_features.pickle",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    },
+                    {
+                        "filename": "predict.csv",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    }
+                ],
+                "output_file": [
+                    {
+                        "filename": "prediction_results.json",
+                        "access_time": "",
+                        "uri": "",
+                        "sha1_checksum": ""
+                    }
+                ]
+            }
+        ],
+        "input_subdomain": [
+            {
+                "name": "Gene expression data",
+                "description": "Gene expression data from single-cell RNA-seq experiments, provided in CSV format.",
+                "class": "data",
+                "type": "CSV",
+                "uri": ""
+            }
+        ],
+        "output_subdomain": [
+            {
+                "name": "Predicted response to therapy",
+                "description": "Predicted response of lung cancer patients to chemotherapy and combination therapy, provided in JSON format.",
+                "class": "data",
+                "type": "JSON",
+                "uri": ""
+            }
+        ]
+    },
+    "execution_domain": {
+        "script": [],
+        "script_driver": "",
+        "software_prerequisites": [
+            {
+                "name": "Python",
+                "version": "3.11.13",
+                "uri": {
+                    "filename": "",
+                    "uri": "https://www.python.org/",
+                    "access_time": "2025-12-15T04:00:00.000Z",
+                    "sha1_checksum": ""
+                }
+            },
+            {
+                "name": "pandas",
+                "version": "2.2.2",
+                "uri": {
+                    "filename": "",
+                    "uri": "https://pandas.pydata.org/",
+                    "access_time": "2025-12-15T04:00:00.000Z",
+                    "sha1_checksum": ""
+                }
+            },
+            {
+                "name": "numpy",
+                "version": "2.0.2",
+                "uri": {
+                    "filename": "",
+                    "uri": "https://numpy.org/",
+                    "access_time": "2025-12-15T04:00:00.000Z",
+                    "sha1_checksum": ""
+                }
+            },
+            {
+                "name": "scikit-learn",
+                "version": "2.4.2",
+                "uri": {
+                    "filename": "",
+                    "uri": "https://scikit-learn.org/",
+                    "access_time": "2025-12-15T04:00:00.000Z",
+                    "sha1_checksum": ""
+                }
+            }
+        ],
+        "external_data_endpoints": [],
+        "environment_variables": {}
+    },
+    "extension_domain": [],
+    "error_domain": {}
+}
